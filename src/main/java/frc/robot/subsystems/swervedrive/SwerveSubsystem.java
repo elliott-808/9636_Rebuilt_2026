@@ -43,7 +43,10 @@ import swervelib.parser.SwerveParser;
 import swervelib.telemetry.SwerveDriveTelemetry;
 import swervelib.telemetry.SwerveDriveTelemetry.TelemetryVerbosity;
 import yams.mechanisms.config.SwerveDriveConfig;
-
+import yams.mechanisms.swerve.SwerveModule;
+import yams.mechanisms.swerve.utility.SwerveInputStream;
+import yams.motorcontrollers.SmartMotorController;
+import yams.telemetry.SwerveDriveTelemetryConfig;
 import com.studica.frc.AHRS;
 import static edu.wpi.first.units.Units.Degrees;
 
@@ -70,8 +73,7 @@ public class SwerveSubsystem extends SubsystemBase
                                                                       Meter.of(4)),
                                                     Rotation2d.fromDegrees(180));
     // Configure the Telemetry before creating the SwerveDrive to avoid unnecessary objects being created.
-            // SwerveDriveTelemetry.verbosity = TelemetryVerbosity.HIGH;
-
+    SwerveDriveTelemetry.verbosity = TelemetryVerbosity.HIGH;
     // try
     // {
     //   swerveDrive = new SwerveParser(directory).createSwerveDrive(Constants.MAX_SPEED, startingPose);
@@ -82,17 +84,12 @@ public class SwerveSubsystem extends SubsystemBase
     //   throw new RuntimeException(e);
     // }
     SwerveDriveConfig cfg = new SwerveDriveConfig()
-
       .withSubsystem(this)
       .withTelemetry(TelemetryVerbosity.HIGH)
-      // AHRS reports CW+; YAGSL/YAMS expect CCW+, so negate it here instead of relying on
-      // gyroInvert (which is ignored for a "custom" gyro).
-      .withGyro(() -> Degrees.of(-gyro.getAngle()))
-      .withGyroInverted(false);
+      .withGyro(() -> Degrees.of(gyro.getAngle()));
 
   swerveDrive = new SwerveParser(new File(Filesystem.getDeployDirectory(), "swerve/base"))
       .createSwerveDrive(cfg);
-
       
     swerveDrive.setHeadingCorrection(false); // Heading correction should only be used while controlling the robot via angle.
     swerveDrive.setCosineCompensator(false);//!SwerveDriveTelemetry.isSimulation); // Disables cosine compensation for simulations since it causes discrepancies not seen in real life.
@@ -104,7 +101,7 @@ public class SwerveSubsystem extends SubsystemBase
     // swerveDrive.pushOffsetsToEncoders(); // Set the absolute encoder to be used over the internal encoder and push the offsets onto it. Throws warning if not possible
         setupPathPlanner();
 
-         
+        
 
   }
 

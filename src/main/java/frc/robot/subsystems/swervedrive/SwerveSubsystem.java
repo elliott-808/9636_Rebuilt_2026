@@ -33,6 +33,8 @@ import com.pathplanner.lib.config.RobotConfig;
 import com.pathplanner.lib.controllers.PPHolonomicDriveController;
 import com.pathplanner.lib.path.PathPlannerPath;
 
+import swervelib.parser.SwerveControllerConfiguration;
+import swervelib.parser.SwerveDriveConfiguration;
 import swervelib.SwerveController;
 import swervelib.SwerveDrive;
 import swervelib.SwerveDriveTest;
@@ -40,19 +42,23 @@ import swervelib.math.SwerveMath;
 import swervelib.parser.SwerveControllerConfiguration;
 import swervelib.parser.SwerveDriveConfiguration;
 import swervelib.parser.SwerveParser;
+// import swervelib.commands2.SwerveParser;
+// import yams.commands2.config.SwerveDriveConfig;
+// import yams.commands2.swerve.SwerveDrive;
 import swervelib.telemetry.SwerveDriveTelemetry;
 import swervelib.telemetry.SwerveDriveTelemetry.TelemetryVerbosity;
-import yams.mechanisms.config.SwerveDriveConfig;
-import yams.mechanisms.swerve.SwerveModule;
-import yams.mechanisms.swerve.utility.SwerveInputStream;
-import yams.motorcontrollers.SmartMotorController;
-import yams.telemetry.SwerveDriveTelemetryConfig;
-import com.studica.frc.AHRS;
-import static edu.wpi.first.units.Units.Degrees;
+// import yams.motorcontrollers.SmartMotorControllerConfig.TelemetryVerbosity;
+// import yams.mechanisms.config.SwerveDriveConfig;
+// import yams.mechanisms.swerve.SwerveModule;
+// import yams.mechanisms.swerve.utility.SwerveInputStream;
+// import yams.motorcontrollers.SmartMotorController;
+// import yams.telemetry.SwerveDriveTelemetryConfig;
+// import com.studica.frc.AHRS;
+// import static edu.wpi.first.units.Units.Degrees;
 
 public class SwerveSubsystem extends SubsystemBase
 {
-  private final AHRS gyro = new AHRS(AHRS.NavXComType.kMXP_SPI);
+  // private final AHRS gyro = new AHRS(AHRS.NavXComType.kMXP_SPI);
   /**
    * Swerve drive object.
    */
@@ -83,13 +89,22 @@ public class SwerveSubsystem extends SubsystemBase
     // {
     //   throw new RuntimeException(e);
     // }
-    SwerveDriveConfig cfg = new SwerveDriveConfig()
-      .withSubsystem(this)
-      .withTelemetry(TelemetryVerbosity.HIGH)
-      .withGyro(() -> Degrees.of(gyro.getAngle()));
+    // SwerveDriveConfig cfg = new SwerveDriveConfig()
+    //   .withSubsystem(this)
+    //   .withTelemetry("swerve", TelemetryVerbosity.HIGH)
+    //   .withGyro(gyro::getRotation3d);
 
-  swerveDrive = new SwerveParser(new File(Filesystem.getDeployDirectory(), "swerve/base"))
-      .createSwerveDrive(cfg);
+  // swerveDrive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve/base"), 
+  //   cfg);
+ try
+    {
+      swerveDrive = new SwerveParser(directory).createSwerveDrive(
+          Constants.MAX_SPEED,
+          startingPose);
+    } catch (Exception e)
+    {
+      throw new RuntimeException(e);
+    }
       
     swerveDrive.setHeadingCorrection(false); // Heading correction should only be used while controlling the robot via angle.
     swerveDrive.setCosineCompensator(false);//!SwerveDriveTelemetry.isSimulation); // Disables cosine compensation for simulations since it causes discrepancies not seen in real life.

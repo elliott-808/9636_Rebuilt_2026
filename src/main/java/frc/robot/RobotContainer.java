@@ -17,7 +17,6 @@ import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.Shooter;
 import frc.robot.subsystems.swervedrive.SwerveSubsystem;
 import swervelib.SwerveInputStream;
-
 import java.io.File;
 
 import com.pathplanner.lib.auto.NamedCommands;
@@ -126,13 +125,13 @@ SmartDashboard.putBoolean("Extender DOWN", false);
   }
 
   
-public Command getAutonomousCommand()
-  {
-    // Pass in the selected auto from the SmartDashboard as our desired autnomous commmand 
-  //   // An example command will be run in autonomous
-    return drivebase.getAutonomousCommand("Drive and Shooting Auto");
-  // }
-  }
+// public Command getAutonomousCommand()
+//   {
+//     // Pass in the selected auto from the SmartDashboard as our desired autnomous commmand 
+//   //   // An example command will be run in autonomous
+//     return drivebase.getAutonomousCommand("Drive and Shooting Auto");
+//   // }
+//   }
 
     public void setMotorBrake(boolean brake){
     drivebase.setMotorBrake(brake);

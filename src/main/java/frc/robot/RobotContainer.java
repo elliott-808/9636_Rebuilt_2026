@@ -15,6 +15,7 @@ import frc.robot.subsystems.Agitator;
 import frc.robot.subsystems.Extender;
 import frc.robot.subsystems.Intake;
 import frc.robot.subsystems.Shooter;
+import frc.robot.subsystems.LEDs;
 import frc.robot.subsystems.swervedrive.SwerveSubsystem;
 import swervelib.SwerveInputStream;
 
@@ -52,6 +53,7 @@ public class RobotContainer {
   private final Extender extender = new Extender();
   private final Intake intake = new Intake();
   private final Shooter shooter = new Shooter();
+  private final LEDs leds = new LEDs();
 
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
@@ -134,7 +136,7 @@ public Command getAutonomousCommand()
   // }
   }
 
-    public void setMotorBrake(boolean brake){
+  public void setMotorBrake(boolean brake){
     drivebase.setMotorBrake(brake);
   }
 
